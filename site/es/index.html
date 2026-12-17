@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Sitios web de muestra para negocios locales. Todos los nombres, números y fotos son de ejemplo.">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="es" href="./">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238ab4ff'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='800' text-anchor='middle' fill='%230b1220' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+  <title>Sitios web para negocios locales · Demos y plantillas</title>
+  <script>
+    // Dark is the default. Only an explicit saved choice changes it. Runs before first paint.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0d1117; --surface:#151b24; --raised:#1c2430; --line:#2c3644; --edge:#6b7a92;
+      --fg:#eef2f7; --muted:#a9b4c3; --accent:#8ab4ff; --accent2:#c4a5ff; --onaccent:#0b1220;
+      --glow1:rgba(138,180,255,.16); --glow2:rgba(196,165,255,.12); --shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg:#f5f7fa; --surface:#ffffff; --raised:#eef2f7; --line:#d5dce6; --edge:#7a8699;
+      --fg:#111827; --muted:#4b5668; --accent:#1d4ed8; --accent2:#6d28d9; --onaccent:#ffffff;
+      --glow1:rgba(29,78,216,.10); --glow2:rgba(109,40,217,.08); --shadow:0 18px 40px rgba(17,24,39,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    body {
+      margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(900px 480px at 85% -80px, var(--glow1), transparent 70%),
+                  radial-gradient(700px 420px at -5% 120px, var(--glow2), transparent 70%), var(--bg);
+      background-repeat:no-repeat; color:var(--fg);
+    }
+    a { color:inherit; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:6px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    .skip { position:absolute; left:-999px; top:8px; background:var(--accent); color:var(--onaccent); padding:8px 14px; border-radius:8px; z-index:20; }
+    .skip:focus { left:12px; }
+
+    header.bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0; }
+    .brand { font-weight:700; letter-spacing:.01em; display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .mark { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; color:var(--onaccent); font-size:15px; font-weight:800; }
+    .right { display:flex; align-items:center; gap:18px; }
+    nav.links { display:flex; align-items:center; gap:22px; font-size:.95rem; }
+    nav.links a { color:var(--muted); text-decoration:none; }
+    nav.links a:hover { color:var(--fg); }
+    .lang { display:flex; border:1px solid var(--edge); border-radius:12px; overflow:hidden; }
+    .lang a { padding:9px 12px; font-size:.85rem; font-weight:700; text-decoration:none; color:var(--muted); background:var(--surface); }
+    .lang a[aria-current="true"] { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--onaccent); }
+    .lang a:not([aria-current]):hover { color:var(--fg); }
+    #theme-toggle { width:42px; height:42px; display:grid; place-items:center; background:var(--surface); color:var(--fg); border:1px solid var(--edge); border-radius:12px; cursor:pointer; }
+    #theme-toggle:hover { border-color:var(--accent); }
+    #theme-toggle .moon { display:none; }
+    :root[data-theme="light"] #theme-toggle .sun { display:none; }
+    :root[data-theme="light"] #theme-toggle .moon { display:block; }
+    @media (max-width:760px) { nav.links { display:none; } }
+
+    .hero { padding:56px 0 40px; text-align:center; }
+    .eyebrow { display:inline-block; font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); border:1px solid var(--line); background:var(--surface); padding:6px 14px; border-radius:999px; }
+    .hero h1 { font-size:clamp(2.2rem, 6vw, 3.9rem); line-height:1.06; letter-spacing:-.02em; margin:22px auto 18px; max-width:16ch; }
+    .grad { background:linear-gradient(100deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p.lead { color:var(--muted); font-size:clamp(1.05rem, 2vw, 1.25rem); max-width:56ch; margin:0 auto 30px; }
+    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:12px; font-weight:650; text-decoration:none; border:1px solid var(--edge); background:var(--surface); }
+    .btn:hover { border-color:var(--accent); }
+    .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--onaccent); border-color:transparent; }
+    .btn.primary:hover { filter:brightness(1.08); }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:34px; list-style:none; padding:0; }
+    .chips li { font-size:.9rem; color:var(--muted); padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); }
+
+    section { padding:56px 0; }
+    .sec-title { font-size:clamp(1.6rem, 3.6vw, 2.3rem); letter-spacing:-.01em; margin:0 0 8px; line-height:1.15; }
+    .sec-sub { color:var(--muted); margin:0 0 34px; max-width:60ch; }
+
+    .demos { display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); }
+    .demo { background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; box-shadow:var(--shadow); transition:transform .2s ease, border-color .2s ease; }
+    .demo:hover { transform:translateY(-4px); border-color:var(--accent); }
+    .frame { background:var(--raised); padding:12px 12px 0; }
+    .chrome { display:flex; align-items:center; gap:6px; padding:0 4px 10px; }
+    .chrome i { width:9px; height:9px; border-radius:50%; background:var(--edge); display:block; }
+    .chrome span { margin-left:10px; font-size:.72rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:2px 12px; }
+    .frame img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:10px 10px 0 0; }
+    .demo .body { padding:22px 24px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { font-size:.72rem; font-weight:650; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--raised); border:1px solid var(--line); padding:3px 10px; border-radius:999px; }
+    .demo h3 { margin:4px 0 0; font-size:1.35rem; }
+    .demo p { margin:0; color:var(--muted); }
+    .go { margin-top:auto; padding-top:8px; font-weight:650; color:var(--accent); display:flex; align-items:center; gap:6px; }
+    .go span { transition:transform .2s ease; display:inline-block; }
+    .demo:hover .go span { transform:translateX(4px); }
+    .soon { border:2px dashed var(--edge); border-radius:20px; padding:30px 26px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+    .soon h3 { margin:0; font-size:1.25rem; }
+    .soon p { margin:0; color:var(--muted); }
+
+    .grid3 { display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); }
+    .feat { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; }
+    .ico { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--raised); color:var(--accent); border:1px solid var(--line); margin-bottom:14px; }
+    .feat h3 { margin:0 0 6px; font-size:1.05rem; }
+    .feat p { margin:0; color:var(--muted); font-size:.96rem; }
+
+    ol.steps { list-style:none; counter-reset:s; display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); padding:0; margin:0; }
+    ol.steps li { counter-increment:s; position:relative; padding:22px 20px 20px; background:var(--surface); border:1px solid var(--line); border-radius:16px; }
+    ol.steps li::before { content:counter(s); display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--onaccent); font-weight:800; margin-bottom:12px; }
+    ol.steps h3 { margin:0 0 4px; font-size:1.05rem; }
+    ol.steps p { margin:0; color:var(--muted); font-size:.96rem; }
+
+    .contact { display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); align-items:start; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+    .card h3 { margin:0 0 8px; font-size:1.2rem; }
+    .card p { margin:0 0 14px; color:var(--muted); }
+    .soonbadge { display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); background:var(--raised); border:1px solid var(--line); padding:5px 12px; border-radius:999px; margin-bottom:14px; }
+    ul.ready { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+    ul.ready li { display:flex; gap:12px; color:var(--muted); }
+    ul.ready li::before { content:"✓"; flex:none; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--onaccent); font-size:.8rem; font-weight:800; margin-top:2px; }
+
+    footer { border-top:1px solid var(--line); margin-top:30px; padding:30px 0 50px; color:var(--muted); font-size:.88rem; }
+    footer p { margin:0 0 6px; max-width:80ch; }
+    footer a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#demos">Ir a los demos</a>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="#top" id="top"><span class="mark" aria-hidden="true">W</span><span>Demos de sitios web</span></a>
+      <div class="right">
+        <nav class="links" aria-label="Secciones">
+          <a href="#demos">Demos</a>
+          <a href="#included">Qué incluye</a>
+          <a href="#process">Cómo trabajamos</a>
+          <a href="#contact">Contacto</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Idioma">
+          <a href="../" lang="en" >EN</a>
+          <a href="./" lang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-toggle" aria-label="Modo claro" aria-pressed="false">
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="h1">
+        <span class="eyebrow">Sitios web para negocios locales</span>
+        <h1 id="h1">Un sitio claro que <span class="grad">facilita que lo llamen</span></h1>
+        <p class="lead">Sitios claros y rápidos para oficios y negocios locales: sus servicios, su trabajo y una forma de que los clientes lo contacten con un toque. Explore los demos en vivo.</p>
+        <div class="cta">
+          <a class="btn primary" href="#demos">Ver los demos <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#included">Qué incluye</a>
+        </div>
+        <ul class="chips" aria-label="Destacados">
+          <li>Pensado para el celular</li><li>Tema oscuro y claro</li><li>Inglés y español</li><li>Hecho para búsquedas locales</li>
+        </ul>
+      </section>
+
+      <section id="demos" aria-labelledby="demos-h">
+        <h2 class="sec-title" id="demos-h">Demos en vivo</h2>
+        <p class="sec-sub">Cada uno es un sitio de muestra completo que puede recorrer. Los nombres, teléfonos y fotos son de ejemplo.</p>
+        <div class="demos">
+          <a class="demo" href="../bodyshop/" aria-label="Abrir el demo del taller de carrocería (en inglés)">
+            <div class="frame">
+              <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>sample-autobody.example</span></div>
+              <img src="../assets/preview-bodyshop.webp" width="1400" height="599" loading="lazy" alt="Un técnico con guantes negros puliendo el cofre de un auto oscuro con una pulidora orbital">
+            </div>
+            <div class="body">
+              <div class="tags"><span class="tag">Carrocería</span><span class="tag">Solo en inglés</span></div>
+              <h3>Taller de carrocería</h3>
+              <p>Reparación de choques y pintura: servicios, un proceso claro, lo básico sobre seguros, galería de muestra y formulario de cotización.</p>
+              <span class="go">Ver demo <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="demo" href="../roofing/es/" aria-label="Abrir el demo de la empresa de techos">
+            <div class="frame">
+              <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>sample-roofing.example</span></div>
+              <img src="../assets/preview-roofing.webp" width="1600" height="1067" loading="lazy" alt="Techos de varias casas con tejas de asfalto grises y cafés bajo un cielo nublado">
+            </div>
+            <div class="body">
+              <div class="tags"><span class="tag">Techos</span><span class="tag">Inglés + español</span></div>
+              <h3>Empresa de techos</h3>
+              <p>Reparación, cambio y techos nuevos para casas y edificios comerciales, con selector de idioma y formulario de cotización gratis.</p>
+              <span class="go">Ver demo <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="demo" href="../landscaping/es/" aria-label="Abrir el demo de la empresa de jardinería">
+            <div class="frame">
+              <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>sample-landscaping.example</span></div>
+              <img src="../assets/preview-landscaping.webp" width="900" height="563" loading="lazy" alt="Jardín con rosas rosadas, arbustos verde amarillento y hierbas plateadas junto a un césped">
+            </div>
+            <div class="body">
+              <div class="tags"><span class="tag">Jardinería</span><span class="tag">Inglés + español</span></div>
+              <h3>Empresa de jardinería</h3>
+              <p>Cuidado de pasto y jardín, plantas de bajo consumo de agua, riego y patios, con selector de idioma y formulario de cotización.</p>
+              <span class="go">Ver demo <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <div class="soon">
+            <h3>Su oficio aquí</h3>
+            <p>Pintura, concreto, limpieza, plomería… ¿No ve su oficio? Se puede crear una plantilla nueva a la medida de sus servicios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="included" aria-labelledby="inc-h">
+        <h2 class="sec-title" id="inc-h">Lo que pueden incluir nuestros sitios</h2>
+        <p class="sec-sub">Lo que importa para un negocio local, desde el principio.</p>
+        <div class="grid3">
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>Hecho para el celular</h3><p>Muchos clientes lo encuentran desde el celular, así que el botón de llamar siempre queda a la mano.</p>
+          </div>
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+            <h3>Tema oscuro y claro</h3><p>Un diseño oscuro y elegante por defecto, con un botón para quien prefiere el claro. El texto se lee bien en los dos.</p>
+          </div>
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <h3>Inglés y español</h3><p>Llegue a más clientes de su comunidad con una página escrita de forma natural en los dos idiomas.</p>
+          </div>
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+            <h3>Carga rápido</h3><p>Páginas ligeras con imágenes optimizadas, para que nadie se quede esperando con una conexión lenta.</p>
+          </div>
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Fácil de encontrar</h3><p>Títulos, descripciones y la estructura que ayudan a que lo encuentren quienes buscan en su zona.</p>
+          </div>
+          <div class="feat">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+            <h3>Formulario de cotización</h3><p>Se puede agregar un formulario para que los clientes describan el trabajo y pidan un estimado.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" aria-labelledby="proc-h">
+        <h2 class="sec-title" id="proc-h">Cómo trabajamos</h2>
+        <p class="sec-sub">Un camino directo desde la primera plática hasta el sitio publicado.</p>
+        <ol class="steps">
+          <li><h3>Cuéntenos de su negocio</h3><p>Sus servicios, su zona y el tipo de clientes que quiere atraer.</p></li>
+          <li><h3>Vea un borrador</h3><p>Armamos una muestra de su sitio para que opine sobre algo real.</p></li>
+          <li><h3>Revise y ajuste</h3><p>Revise el borrador y díganos qué cambiar.</p></li>
+          <li><h3>Publíquelo</h3><p>Lo publicamos en su propio dominio.</p></li>
+        </ol>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 class="sec-title" id="contact-h">Contáctenos</h2>
+        <p class="sec-sub">¿Quiere un sitio como estos para su negocio? Nos da gusto escucharlo.</p>
+        <div class="contact">
+          <div class="card">
+            <span class="soonbadge">Próximamente</span>
+            <h3>Los datos de contacto vienen en camino</h3>
+            <p>Estamos preparando nuestros canales de contacto y los publicaremos aquí pronto. Mientras tanto, esto es lo que conviene tener a la mano cuando platiquemos.</p>
+            <!-- When contact details are ready, replace the paragraph above with buttons, for example:
+                 <a class="btn primary" href="mailto:ADDRESS">Email us</a>
+                 <a class="btn" href="https://wa.me/1XXXXXXXXXX">WhatsApp</a>
+                 and remove the "coming soon" badge. Keep personal details out of this public page. -->
+          </div>
+          <div class="card">
+            <h3>Tenga esto listo</h3>
+            <ul class="ready">
+              <li>El nombre de su negocio y los servicios que ofrece</li>
+              <li>La zona donde trabaja y los clientes que quiere atraer</li>
+              <li>Su logo y fotos de su trabajo</li>
+              <li>Ejemplos de sitios web que le gusten</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Solo contenido de demostración. Todos los nombres de negocios, teléfonos, direcciones e imágenes de estos demos son de ejemplo o de banco de imágenes. Ninguno es el sitio oficial de un negocio.</p>
+      <p>Fotos de <a href="https://unsplash.com/license" rel="noopener">Unsplash</a>: Luay Barani (carrocería), Will Haddock (techos), David Billington (jardinería). Los créditos completos están en cada demo.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle');
+      function sync() { btn.setAttribute('aria-pressed', String(root.dataset.theme === 'light')); }
+      btn.addEventListener('click', function () {
+        var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
