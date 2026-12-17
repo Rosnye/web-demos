@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+const base = import.meta.env.BASE_URL;
+const { colors, fonts } = site.theme;
+const s = site.seo;
+const b = site.brand;
+const ld = !site.demo ? {
+  '@context': 'https://schema.org',
+  '@type': 'AutoBodyShop',
+  name: b.name,
+  telephone: b.phoneTel,
+  url: Astro.site ? Astro.site.href : undefined,
+  areaServed: b.areas,
+  address: { '@type': 'PostalAddress', streetAddress: s.postal.street, addressLocality: s.postal.city, addressRegion: s.postal.region, postalCode: s.postal.zip },
+  ...(s.priceRange ? { priceRange: s.priceRange } : {}),
+  ...(s.sameAs.length ? { sameAs: s.sameAs } : {}),
+  ...(s.openingHours.length ? { openingHoursSpecification: s.openingHours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) } : {}),
+} : null;
+const cssVars = `:root{--c-asphalt:${colors.asphalt};--c-steel:${colors.steel};--c-chrome:${colors.chrome};--c-white:${colors.white};--c-accent:${colors.accent};--c-titanium:${colors.titanium};--c-line:${colors.line};--f-heading:"${fonts.heading}";--f-body:"${fonts.body}";}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{s.title}</title>
+    <meta name="description" content={s.description} />
+    {site.demo && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={s.title} />
+    <meta property="og:description" content={s.description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts.googleQuery}&display=swap`} />
+    <style set:html={cssVars}></style>
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body class="bg-paper text-asphalt antialiased">
+    <slot />
+  </body>
+</html>

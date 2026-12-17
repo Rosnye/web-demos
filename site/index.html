@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website demos &amp; templates</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f6f6f4; --fg:#16181d; --muted:#5d6370; --card:#fff; --line:#dcdcd6; --accent:#1f5eff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12141a; --fg:#f1f2f4; --muted:#a2a8b5; --card:#1b1e26; --line:#2c303b; --accent:#7ea2ff; } }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+    main { max-width: 960px; margin: 0 auto; padding: 56px 20px 80px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 8px; line-height: 1.15; }
+    p.lead { color: var(--muted); margin: 0 0 40px; max-width: 60ch; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    a.card { display:block; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; }
+    a.card:hover, a.card:focus-visible { border-color:var(--accent); outline:none; }
+    .tag { display:inline-block; font-size:.75rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .card h2 { margin:0 0 6px; font-size:1.2rem; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Website demos &amp; templates</h1>
+    <p class="lead">Sample sites built to show what is possible. All names, phone numbers and content are placeholders, not real businesses.</p>
+    <div class="grid">
+      <a class="card" href="bodyshop/">
+        <span class="tag">Auto body</span>
+        <h2>Body shop template</h2>
+        <p>Collision repair and paint shop: services, repair process, before/after gallery and estimate form.</p>
+      </a>
+    </div>
+    <footer>Demonstration content only. Not an official website of any business.</footer>
+  </main>
+</body>
+</html>
