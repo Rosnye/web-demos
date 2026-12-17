@@ -24,3 +24,9 @@ cd demos/<name>
 npm ci
 BASE=/web-demos/<name>/ npm run build
 ```
+
+## Conventions
+
+- Dark theme is the default in every demo, with a header button for light mode (choice saved in `localStorage`, applied before first render).
+- Images come only from free-license sources (CC0, public domain, Unsplash, Pexels; CC BY with visible attribution only if nothing better). Each demo keeps a `CREDITS.md`.
+- Demos with `demo: false` must pass `npm run check:launch` (no `[TO CONFIRM]` or `[SAMPLE]` left in the HTML).

@@ -1,5 +1,11 @@
 // SINGLE SOURCE OF CONTENT. Edit this file to clone the template for a new client.
 // Set demo:false for a real client: hides banner, [SAMPLE] labels and noindex.
+// Images: swap the files in src/assets/ or point `src` to a path under public/ (see README).
+import type { ImageMetadata } from 'astro';
+import heroImg from './assets/hero-collision-repair.webp';
+import galleryPanelSanding from './assets/gallery-panel-sanding.webp';
+import galleryUvCure from './assets/gallery-uv-cure.webp';
+import galleryPolishing from './assets/gallery-polishing.webp';
 
 export const site = {
   demo: true,
@@ -68,16 +74,33 @@ export const site = {
     pending: '[TO CONFIRM: review this wording with the shop. Insurers it really works with: none listed.]',
   },
 
+  // Hero photo. `src` is either an imported file from src/assets/ or a string path under public/
+  // (e.g. 'images/hero.webp'). Replace it with the client's own photo and clear `credit`/`stock`.
+  images: {
+    hero: {
+      src: heroImg as ImageMetadata | string,
+      alt: 'Rear of an SUV partly stripped to bare metal and primer inside an auto body shop, with a plastic paint-booth curtain behind it',
+      stock: true, // true = stock photo, shows a "not our work" notice while demo:true
+      credit: 'Photo: Scientificranking via Wikimedia Commons, CC BY 4.0',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Rear_End_Tesla_Model_X_Collision_Damage_Repair.jpg',
+      stockNote: '[SAMPLE] Stock photo of a repair in progress. Not a job done by this shop.',
+    },
+  },
+
+  // No genuine before/after pairs exist, so this is a plain photo grid. Fill `src` with a client
+  // photo (public/ path or src/assets import); empty `src` shows a marked placeholder.
   gallery: {
-    title: 'Before and after',
-    intro: '[SAMPLE] Real repairs from our shop will go here.',
-    note: '[TO CONFIRM: real before/after photos, with the car owner’s permission].',
-    // Replace before/after with image paths under public/ (use withBase) and real alt text.
-    pairs: [
-      { label: '[SAMPLE] Before: rear bumper damage / After', before: '', after: '', alt: 'Sample placeholder for a rear bumper repair' },
-      { label: '[SAMPLE] Before: door dent / After', before: '', after: '', alt: 'Sample placeholder for a door dent repair' },
-      { label: '[SAMPLE] Before: scratched quarter panel / After', before: '', after: '', alt: 'Sample placeholder for a quarter panel repair' },
-      { label: '[SAMPLE] Before: front-end collision / After', before: '', after: '', alt: 'Sample placeholder for a front-end collision repair' },
+    title: 'Sample shop photos',
+    intro: '[SAMPLE] Stock photos and one placeholder, shown as a sample layout. None of these are jobs done by this shop.',
+    note: '[TO CONFIRM: real photos of the shop’s own work, with the car owner’s permission. Before/after pairs only if they are real].',
+    // Short visible credit line under the grid (stock photos only; clear it for client photos).
+    creditLine: 'Photos: Zoshua Colah, RN Studiox Official, Luay Barani / Unsplash',
+    stockNote: '[SAMPLE] Stock photos from Unsplash. They are not jobs done by this shop.',
+    items: [
+      { label: '[SAMPLE] Panel sanding and prep', src: galleryPanelSanding as ImageMetadata | string, alt: 'Technician kneeling beside a gray sedan in a body shop, hand-sanding filler on the rear quarter panel with masking tape around the bumper', credit: 'Stock photo: Zoshua Colah / Unsplash' },
+      { label: '[SAMPLE] UV cure of repair filler', src: galleryUvCure as ImageMetadata | string, alt: 'Hand holding a UV curing lamp over a masked car panel that glows purple', credit: 'Stock photo: RN Studiox Official / Unsplash' },
+      { label: '[SAMPLE] Machine polishing', src: galleryPolishing as ImageMetadata | string, alt: 'Gloved technician polishing the glossy dark hood of a car with a red orbital polisher', credit: 'Stock photo: Luay Barani / Unsplash' },
+      { label: '[SAMPLE] Your shop’s photo here', src: '' as ImageMetadata | string, alt: 'Sample placeholder for a photo of the shop’s own work', credit: '' },
     ],
   },
 
@@ -137,15 +160,22 @@ export const site = {
     postal: { street: '', city: '', region: 'CA', zip: '' },
   },
 
+  // Theme. Dark is ALWAYS the default (system preference is ignored); the header button switches to light.
+  // Roles: page/surface/raised = backgrounds, fg/muted = text, line = borders, accent = button fill
+  // (onAccent text on it), brand = accent used as TEXT or icon on page/surface (AA contrast per theme).
   theme: {
+    default: 'dark' as 'dark' | 'light',
     colors: {
-      asphalt: '#14171C',
-      steel: '#232A33',
-      chrome: '#F2F4F6',
-      white: '#FFFFFF',
-      accent: '#D7263D',
-      titanium: '#4A5560',
-      line: '#C9CFD6',
+      dark: {
+        page: '#14171C', surface: '#1B2027', raised: '#232A33',
+        fg: '#F2F4F6', muted: '#B7C0CA', line: '#3B4652',
+        accent: '#D7263D', onAccent: '#FFFFFF', brand: '#FF6B7D', field: '#0F1215',
+      },
+      light: {
+        page: '#FFFFFF', surface: '#F2F4F6', raised: '#FFFFFF',
+        fg: '#14171C', muted: '#4A5560', line: '#C9CFD6',
+        accent: '#D7263D', onAccent: '#FFFFFF', brand: '#B81D32', field: '#FFFFFF',
+      },
     },
     fonts: {
       heading: 'Barlow Condensed',
