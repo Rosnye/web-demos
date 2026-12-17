@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+const base = import.meta.env.BASE_URL;
+const { lang } = Astro.props as { lang: 'en' | 'es' };
+const t = site.copy[lang];
+const { colors, fonts } = site.theme;
+const b = site.brand;
+const s = site.seo;
+const enHref = base;
+const esHref = `${base}es/`;
+const ld = !site.demo ? {
+  '@context': 'https://schema.org',
+  '@type': 'RoofingContractor',
+  name: b.name,
+  telephone: b.phoneTel,
+  ...(Astro.site ? { url: Astro.site.href } : {}),
+  areaServed: t.contact.areas,
+  address: { '@type': 'PostalAddress', streetAddress: s.postal.street, addressLocality: s.postal.city, addressRegion: s.postal.region, postalCode: s.postal.zip },
+  ...(s.sameAs.length ? { sameAs: s.sameAs } : {}),
+  ...(s.openingHours.length ? { openingHoursSpecification: s.openingHours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) } : {}),
+} : null;
+const kebab = (k: string) => k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+const block = (sel: string, c: Record<string, string>) => `${sel}{${Object.entries(c).map(([k, v]) => `--c-${kebab(k)}:${v}`).join(';')}}`;
+const cssVars =
+  block(':root,:root[data-theme="dark"]', colors.dark) + ':root,:root[data-theme="dark"]{color-scheme:dark}' +
+  block(':root[data-theme="light"]', colors.light) + ':root[data-theme="light"]{color-scheme:light}' +
+  `:root{--f-heading:"${fonts.heading}";--f-body:"${fonts.body}";}`;
+// Runs before first paint. Initial theme is ALWAYS the site default (dark); prefers-color-scheme is ignored.
+const themeInit = `(function(){var d=${JSON.stringify(site.theme.default)},t=d;try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();`;
+---
+<!doctype html>
+<html lang={lang} data-theme={site.theme.default} data-demo={String(site.demo)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.seo.title}</title>
+    <meta name="description" content={t.seo.description} />
+    {site.demo && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="es" href={esHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.seo.title} />
+    <meta property="og:description" content={t.seo.description} />
+    <meta property="og:locale" content={t.seo.ogLocale} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts.googleQuery}&display=swap`} />
+    <script is:inline set:html={themeInit}></script>
+    <style is:inline set:html={cssVars}></style>
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body class="bg-page text-fg antialiased">
+    <slot />
+  </body>
+</html>

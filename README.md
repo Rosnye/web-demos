@@ -4,7 +4,8 @@ Sample websites and reusable templates. All businesses, names, phone numbers and
 
 | Demo | Folder |
 |---|---|
-| Auto body shop | [`demos/bodyshop`](demos/bodyshop) |
+| Auto body shop (EN) | [`demos/bodyshop`](demos/bodyshop) |
+| Roofing (EN/ES) | [`demos/roofing`](demos/roofing) |
 
 ## How it works
 

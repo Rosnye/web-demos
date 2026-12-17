@@ -1,0 +1,278 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import RoofIllustration from './RoofIllustration.astro';
+import { site } from '../site';
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const t = site.copy[lang];
+const base = import.meta.env.BASE_URL;
+const b = site.brand;
+const ph = site.photos;
+const tel = `tel:${b.phoneTel}`;
+const enHref = base;
+const esHref = `${base}es/`;
+const items = t.services.items.filter(i => i.enabled);
+const showReviews = site.reviews.items.length > 0 || site.demo;
+const fields = 'mt-1 w-full border border-line bg-field px-3 py-3 text-base text-fg focus:border-brand';
+const btn = 'inline-flex min-h-12 items-center justify-center whitespace-nowrap bg-accent px-6 py-3 text-lg font-bold text-onaccent hover:brightness-90';
+const btn2 = 'inline-flex min-h-12 items-center justify-center border-2 border-fg px-6 py-3 text-lg font-bold text-fg hover:bg-fg hover:text-page';
+const sectionLabel = 'text-sm font-semibold uppercase tracking-wide text-muted';
+---
+<Base lang={lang}>
+  <a href="#main" class="sr-only z-[60] bg-accent p-3 font-bold text-onaccent focus:not-sr-only focus:fixed focus:left-2 focus:top-2">{t.ui.skip}</a>
+
+  {site.demo && (
+    <div class="bg-accent px-4 py-2 text-center text-sm font-semibold text-onaccent" role="note">{t.banner}</div>
+  )}
+
+  <header class="sticky top-0 z-40 border-b border-line bg-page text-fg">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4">
+      <a href={lang === 'en' ? enHref : esHref} class="display flex items-center gap-2 text-lg font-bold sm:text-2xl">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="var(--c-brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 16 7l13 12"/><path d="M8 18v8h16v-8" stroke="currentColor" stroke-width="2"/></svg>
+        {b.name}
+      </a>
+      <nav class="hidden gap-5 text-sm font-semibold lg:flex" aria-label={t.ui.mainNav}>
+        {t.nav.map(([l, id]) => <a href={`#${id}`} class="hover:text-brand">{l}</a>)}
+      </nav>
+      <div class="flex items-center gap-2">
+        <div role="group" aria-label={t.ui.langLabel} class="flex border border-line text-sm font-bold">
+          <a href={enHref} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined} class:list={['flex h-10 w-10 items-center justify-center', lang === 'en' ? 'bg-fg text-page' : 'hover:text-brand']}>EN</a>
+          <a href={esHref} hreflang="es" lang="es" aria-current={lang === 'es' ? 'page' : undefined} class:list={['flex h-10 w-10 items-center justify-center', lang === 'es' ? 'bg-fg text-page' : 'hover:text-brand']}>ES</a>
+        </div>
+        <button type="button" id="theme-toggle" class="flex h-10 w-10 items-center justify-center border border-line text-fg hover:border-brand" aria-label={t.ui.themeToLight} data-to-light={t.ui.themeToLight} data-to-dark={t.ui.themeToDark} aria-pressed="false">
+          <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href={tel} class={`${btn} !hidden !px-4 !py-2 !text-base md:!inline-flex`}>{t.ui.call} {b.phoneDisplay}</a>
+      </div>
+    </div>
+    <nav class="flex gap-5 overflow-x-auto border-t border-line px-4 py-2 text-sm font-semibold lg:hidden" aria-label={t.ui.sections}>
+      {t.nav.map(([l, id]) => <a href={`#${id}`} class="whitespace-nowrap py-1">{l}</a>)}
+    </nav>
+  </header>
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+      function sync() {
+        var light = root.getAttribute('data-theme') === 'light';
+        btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+        btn.setAttribute('aria-label', light ? btn.getAttribute('data-to-dark') : btn.getAttribute('data-to-light'));
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+
+  <main id="main">
+    <section class="bg-page text-fg">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:py-20 lg:grid-cols-2">
+        <div>
+          <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brand">{t.hero.eyebrow}</p>
+          <h1 class="display max-w-3xl text-4xl font-bold md:text-6xl">{t.hero.h1}</h1>
+          <p class="mt-6 max-w-2xl text-lg text-muted">{t.hero.sub}</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={tel} class={btn}>{t.hero.ctaCall}</a>
+            <a href="#estimate" class={btn2}>{t.hero.ctaForm}</a>
+          </div>
+        </div>
+        <figure>
+          {ph.hero.src
+            ? <Photo src={ph.hero.src} alt={t.hero.alt} eager sizes="(min-width: 1024px) 560px, 100vw" class="aspect-[4/3] w-full border border-line object-cover" />
+            : <RoofIllustration variant={4} label={t.hero.alt} />}
+          {(site.demo || ph.hero.credit) && (
+            <figcaption class="mt-2 text-xs text-muted">
+              {site.demo && <span>{ph.hero.src ? (ph.hero.stock ? t.hero.stockNote : '') : t.hero.caption} </span>}
+              {ph.hero.credit && <span>{t.ui.photoBy} {ph.hero.creditUrl ? <a class="underline" href={ph.hero.creditUrl} rel="noopener">{ph.hero.credit}</a> : ph.hero.credit}</span>}
+            </figcaption>
+          )}
+        </figure>
+      </div>
+      <div class="mx-auto max-w-6xl px-4 pb-12">
+        <ul class="grid gap-3 md:grid-cols-3">
+          {t.hero.trust.map(x => <li class="border-l-4 border-accent bg-raised px-4 py-3 text-sm">{x}</li>)}
+        </ul>
+      </div>
+      <div class="ridge" aria-hidden="true"></div>
+    </section>
+
+    <section id="emergency" class="bg-surface py-10">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="display text-3xl font-bold">{t.emergency.title}</h2>
+          <p class="mt-2 text-muted">{t.emergency.text}</p>
+        </div>
+        <a href={tel} class={btn}>{t.emergency.button} ({b.phoneDisplay})</a>
+      </div>
+    </section>
+
+    <section id="services" class="bg-page py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.services.title}</h2>
+        <p class="mt-3 max-w-2xl text-muted">{t.services.intro}</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((s, i) => (
+            <article class="border border-line border-t-4 border-t-accent bg-raised p-6">
+              <p class="display text-sm font-bold text-brand">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="display mt-1 text-xl font-bold">{s.title}</h3>
+              <p class="mt-3 text-muted">{s.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-muted">{t.services.note}</p>
+      </div>
+    </section>
+
+    <section id="types" class="bg-surface py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.types.title}</h2>
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {t.types.chips.map(c => (
+            <li class="flex items-center gap-2 border border-line bg-raised px-4 py-2 font-semibold">
+              <svg viewBox="0 0 16 10" class="h-2.5 w-4 text-brand" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 9 8 2l7 7"/></svg>{c}
+            </li>
+          ))}
+        </ul>
+        {site.demo && <p class="mt-5 text-sm text-muted">{t.types.intro}</p>}
+      </div>
+    </section>
+
+    <section id="process" class="bg-page py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.process.title}</h2>
+        <ol class="mt-8 grid gap-6 md:grid-cols-4">
+          {t.process.steps.map((s, i) => (
+            <li class="border-t-4 border-accent bg-surface p-6">
+              <span class="display text-5xl font-bold text-brand">{i + 1}</span>
+              <h3 class="display mt-2 text-xl font-bold">{s.title}</h3>
+              <p class="mt-2 text-sm text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects" class="bg-surface py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.gallery.title}</h2>
+        {site.demo && <p class="mt-3 text-muted">{t.gallery.intro}</p>}
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          {t.gallery.items.map((it, i) => {
+            const p = ph.gallery[i];
+            return (
+              <figure class="border border-line bg-page p-3">
+                {p?.src
+                  ? <Photo src={p.src} alt={it.alt} sizes="(min-width: 640px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+                  : <RoofIllustration variant={i} label={it.alt} />}
+                <figcaption class="mt-3 text-sm font-semibold">{it.label}{p?.credit && <span class="block text-xs font-normal text-muted">{t.ui.photoBy} {p.credit}</span>}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        {t.gallery.creditLine && <p class="mt-6 text-xs text-muted">{t.gallery.creditLine}</p>}
+        {site.demo && <p class="mt-4 text-sm text-muted">{t.gallery.stockNote}</p>}
+        {site.demo && <p class="mt-2 text-sm text-muted">{t.gallery.note}</p>}
+      </div>
+    </section>
+
+    {showReviews && (
+      <section id="reviews" class="bg-page py-16">
+        <div class="mx-auto max-w-4xl px-4">
+          <h2 class="display text-3xl font-bold md:text-4xl">{t.reviews.title}</h2>
+          {site.reviews.items.map(r => <blockquote class="mt-4 border-l-4 border-accent pl-4">{r.quote}<footer class="mt-1 text-sm text-muted">{r.name}</footer></blockquote>)}
+          {site.reviews.items.length === 0 && <p class="mt-4 border-2 border-dashed border-line bg-raised p-6 text-muted">{t.reviews.pending}</p>}
+          {b.googleBusinessUrl
+            ? <a href={b.googleBusinessUrl} class={`${btn} mt-6`} rel="noopener">{t.reviews.buttonLabel}</a>
+            : <p class="mt-4 text-sm text-muted">{t.reviews.buttonPending}</p>}
+        </div>
+      </section>
+    )}
+
+    <section id="estimate" class="bg-surface py-16 text-fg">
+      <div class="mx-auto max-w-3xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.form.title}</h2>
+        {!site.form.connected && <p class="mt-4 border-l-4 border-accent bg-raised px-4 py-3 text-sm font-semibold" role="note">{t.form.demoNotice}</p>}
+        <form class="mt-6 grid gap-4" method="post" action={site.form.connected ? site.form.endpoint : undefined} onsubmit={site.form.connected ? undefined : 'return false'}>
+          <label class="text-sm font-semibold">{t.form.name}<input class={fields} name="name" autocomplete="name" required /></label>
+          <label class="text-sm font-semibold">{t.form.phone}<input class={fields} name="phone" type="tel" autocomplete="tel" required /></label>
+          <label class="text-sm font-semibold">{t.form.email}<input class={fields} name="email" type="email" autocomplete="email" /></label>
+          <label class="text-sm font-semibold">{t.form.city}<input class={fields} name="city" autocomplete="address-level2" /></label>
+          <label class="text-sm font-semibold">{t.form.roofType}
+            <select class={fields} name="roofType"><option value="">{t.form.choose}</option>{t.form.roofTypes.map(o => <option>{o}</option>)}</select>
+          </label>
+          <label class="text-sm font-semibold">{t.form.message}<textarea class={fields} name="details" rows="4"></textarea></label>
+          <label class="text-sm font-semibold">{t.form.photos}<input class={`${fields} text-sm`} name="photos" type="file" accept="image/*" multiple /></label>
+          <fieldset class="text-sm font-semibold">
+            <legend class="mb-1 text-sm font-semibold">{t.form.contact}</legend>
+            <div class="mt-2 flex flex-wrap gap-5">{t.form.contactOptions.map(o => <label class="flex items-center gap-2"><input type="radio" name="contact" value={o} class="h-4 w-4 accent-accent" />{o}</label>)}</div>
+          </fieldset>
+          <button type="submit" disabled={!site.form.connected} class={`${btn} disabled:cursor-not-allowed disabled:opacity-60`}>{t.form.button}</button>
+          {!site.form.connected && <p class="text-sm text-muted">{t.form.disabledNote}</p>}
+        </form>
+        <p class="mt-4 text-sm text-muted">{t.form.support} <a class="font-bold text-fg underline" href={tel}>{b.phoneDisplay}</a>.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-page py-16">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
+        <div>
+          <h2 class="display text-3xl font-bold md:text-4xl">{t.contact.title}</h2>
+          <dl class="mt-6 space-y-4">
+            <div><dt class={sectionLabel}>{t.ui.address}</dt><dd>{t.contact.address}</dd></div>
+            <div><dt class={sectionLabel}>{t.ui.phone}</dt><dd><a class="font-bold underline" href={tel}>{b.phoneDisplay}</a>{site.demo && ` ${t.ui.fictitious}`}</dd></div>
+            {b.email && <div><dt class={sectionLabel}>{t.ui.email}</dt><dd><a class="underline" href={`mailto:${b.email}`}>{b.email}</a></dd></div>}
+            <div><dt class={sectionLabel}>{t.ui.hours}</dt><dd>{t.contact.hours}</dd></div>
+            <div><dt class={sectionLabel}>{t.ui.areasLabel}</dt><dd>{t.contact.areas.join(', ')}</dd></div>
+          </dl>
+        </div>
+        {b.mapUrl
+          ? <iframe src={b.mapUrl} title={t.contact.mapTitle} loading="lazy" class="min-h-64 w-full border border-line bg-raised"></iframe>
+          : <div class="ph flex min-h-64 items-center justify-center p-4 text-center font-semibold uppercase" role="img" aria-label={t.ui.mapLabel}>{t.contact.mapPlaceholder}</div>}
+      </div>
+    </section>
+
+    <section id="faq" class="bg-surface py-16">
+      <div class="mx-auto max-w-3xl px-4">
+        <h2 class="display text-3xl font-bold md:text-4xl">{t.ui.faqTitle}</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          {t.faq.map(f => (
+            <details class="py-4">
+              <summary class="flex items-center justify-between gap-4 font-semibold">{f.q}<span class="plus display text-3xl text-brand transition-transform" aria-hidden="true">+</span></summary>
+              <p class="mt-3 text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-accent py-14 text-center text-onaccent">
+      <div class="mx-auto max-w-3xl px-4">
+        <h2 class="display text-3xl font-bold md:text-5xl">{t.finalCta.title}</h2>
+        <p class="mt-3 text-lg">{t.finalCta.text}</p>
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={tel} class="display inline-flex min-h-12 items-center justify-center bg-page px-6 py-3 text-lg font-bold text-fg">{t.ui.call} {b.phoneDisplay}</a>
+          <a href="#estimate" class="display inline-flex min-h-12 items-center justify-center border-2 border-onaccent px-6 py-3 text-lg font-bold">{t.finalCta.ctaForm}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-surface px-4 pb-24 pt-10 text-sm text-fg md:pb-10">
+    <div class="mx-auto max-w-6xl space-y-2">
+      <p class="font-bold">{b.name} · {b.city} · {b.phoneDisplay}</p>
+      <p>{t.ui.licenseLabel}: {t.footer.licensePending}</p>
+      {site.demo && <p>{t.footer.demoLine}</p>}
+      <p>{b.privacyUrl ? <a class="underline" href={b.privacyUrl}>{t.ui.privacy}</a> : t.footer.privacyPending}</p>
+    </div>
+  </footer>
+
+  <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-line bg-page p-2 md:hidden">
+    <a href={tel} class="inline-flex min-h-12 items-center justify-center bg-accent text-lg font-bold text-onaccent">{t.ui.callBar}</a>
+    <a href="#estimate" class="inline-flex min-h-12 items-center justify-center border-2 border-fg text-lg font-bold text-fg">{t.ui.quoteBar}</a>
+  </div>
+</Base>
