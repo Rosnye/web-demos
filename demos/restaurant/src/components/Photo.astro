@@ -1,0 +1,10 @@
+---
+// Renders an image from src/assets (ImageMetadata, optimized by Astro) or from a string path under public/.
+import { Image } from 'astro:assets';
+interface Props { src: ImageMetadata | string; alt: string; class?: string; eager?: boolean; sizes?: string; }
+const { src, alt, class: cls = '', eager = false, sizes } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+{typeof src === 'string'
+  ? <img src={`${base}${src.replace(/^\//, '')}`} alt={alt} class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  : <Image src={src} alt={alt} class={cls} widths={[640, 960, 1280, 1600]} sizes={sizes} format="webp" quality={66} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />}

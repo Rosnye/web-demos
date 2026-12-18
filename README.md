@@ -7,6 +7,7 @@ Sample websites and reusable templates. All businesses, names, phone numbers and
 | Auto body shop (EN) | [`demos/bodyshop`](demos/bodyshop) |
 | Roofing (EN/ES) | [`demos/roofing`](demos/roofing) |
 | Landscaping (EN/ES) | [`demos/landscaping`](demos/landscaping) |
+| Taqueria (EN/ES) | [`demos/restaurant`](demos/restaurant) |
 
 ## How it works
 

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Colors come from src/site.ts (common.theme) as --c-* variables per data-theme. */
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-onaccent: var(--c-on-accent);
+  --color-price: var(--c-price);
+  --color-link: var(--c-link);
+  --color-heading: var(--c-heading);
+  --color-fieldborder: var(--c-field-border);
+  --font-display: var(--f-heading), "Arial Black", sans-serif;
+  --font-sans: var(--f-body), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 10rem; scroll-padding-bottom: 5rem; }
+@media (min-width: 768px) { html { scroll-padding-top: 8rem; scroll-padding-bottom: 0; } }
+body { font-family: var(--font-sans); }
+.display { font-family: var(--font-display); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; }
+.label { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+a:not([class]) { color: var(--c-link); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--c-link); outline-offset: 3px; border-radius: 6px; }
+/* The yellow banner needs a dark ring in both themes */
+.banner { background: var(--c-mark-bg); color: var(--c-mark-fg); }
+
+/* Papel picado divider: a row of cut paper flags, drawn here (original art), very subtle */
+.picado {
+  height: 26px; background: var(--c-heading); opacity: .35;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26'%3E%3Cpath fill-rule='evenodd' d='M0 0H48V3H45V20L40.5 25 36 20 31.5 25 24 19 16.5 25 12 20 7.5 25 3 20V3H0ZM24 6l4 5-4 5-4-5ZM11 8a3 3 0 1 0 .1 0ZM37 8a3 3 0 1 0 .1 0Z'/%3E%3C/svg%3E") repeat-x top center;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26'%3E%3Cpath fill-rule='evenodd' d='M0 0H48V3H45V20L40.5 25 36 20 31.5 25 24 19 16.5 25 12 20 7.5 25 3 20V3H0ZM24 6l4 5-4 5-4-5ZM11 8a3 3 0 1 0 .1 0ZM37 8a3 3 0 1 0 .1 0Z'/%3E%3C/svg%3E") repeat-x top center;
+}
+
+/* Printed-menu dot leader */
+.leader { flex: 1; min-width: 1rem; border-bottom: 2px dotted var(--c-field-border); transform: translateY(-.3em); }
+
+/* Placeholder markers */
+mark.ph { background: var(--c-mark-bg); color: var(--c-mark-fg); border-radius: 3px; padding: 0 .3em; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ph-box { border: 2px dashed var(--c-field-border); background: var(--c-surface); border-radius: 6px; }
+
+.btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem; border: 2px solid transparent; border-radius: 6px; padding: .625rem 1.25rem; font-weight: 700; font-size: 1.0625rem; text-align: center; transition: background-color .15s, color .15s; }
+.btn-primary { background: var(--c-accent); color: var(--c-on-accent); }
+.btn-primary:hover { background: var(--c-accent-hover); }
+.btn-ghost { border-color: var(--c-link); color: var(--c-link); }
+.btn-ghost:hover { background: var(--c-link); color: var(--c-page); }
+
+.theme-sun { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
+.lbl-light { display: none; }
+:root[data-theme="dark"] .lbl-dark { display: none; }
+:root[data-theme="dark"] .lbl-light { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
